@@ -144,8 +144,23 @@ PUT cars_for_aliases/_alias/my_cars_alias
 # Creating an alias using an _alias endpoint
 PUT cars_for_aliases/_alias/all_cars_alias
 
-# Creating a single alias pointing to multiple indices
-PUT cars1,cars2,cars3/_alias/multi_cars_alias             
+# Creating a read alias pointing to multiple indices
+PUT cars1,cars2,cars3/_alias/multi_cars_alias
+
+# A multi-index alias does not need a write index for searches. To index documents
+# through the alias, exactly one backing index must be designated as the write index.
+POST _aliases
+{
+  "actions": [
+    {
+      "add": {
+        "index": "cars1",
+        "alias": "multi_cars_alias",
+        "is_write_index": true
+      }
+    }
+  ]
+}
 
 
 # Creating an alias with a wildcard
@@ -544,9 +559,6 @@ PUT _ilm/policy/hot_warm_delete_policy
     }
   }
 }
-
-
-
 
 
 
